@@ -30,13 +30,13 @@ OctoFit Tracker is a three-tier application for a school fitness program. The st
 
 Record your plan here before editing code.
 
-- Presentation tier decision:
-- Logic tier decision:
-- Data tier decision:
-- Activity tracking approach:
-- Team management approach:
-- Leaderboard approach:
-- Workout suggestions approach:
+- Presentation tier decision: Use React components with React Router for the application views. Route API requests through `src/api/client.ts` using relative `/api` paths, and show loading, empty, success, and error states.
+- Logic tier decision: Keep HTTP handling in Express routes and business rules in service functions. Validate inputs and return deliberate 4xx responses for invalid or unknown references. Do not add authentication.
+- Data tier decision: Use Mongoose models for users, teams, activities, and workouts. Connect through the shared database configuration. Seed stable demo records idempotently; preserve unrelated records and reconcile seeded users' team memberships.
+- Activity tracking approach: Accept `userId`, `teamId`, `type`, and `minutes`. Require valid IDs for existing records, a non-empty type, and finite minutes of at least 1. Set points equal to minutes and set `occurredAt` on the server.
+- Team management approach: Require non-empty team names and mascots. Trim submitted strings; treat members as optional, but require each supplied member ID to identify an existing user. Preserve team names and mascots in create and list responses.
+- Leaderboard approach: Sum activity points by team, sort by total points descending, break ties by team name ascending, and assign 1-based ranks. Include teams that have recorded activity.
+- Workout suggestions approach: Find the user by email or return 404. Use the user's fitness goal as the preferred focus, falling back to their most recent activity type if there is no goal. Recommend matching workouts; if none match, return all workouts. Include a reason that mentions the goal and/or recent activity.
 
 ## Test plan
 
