@@ -46,4 +46,4 @@ Record the commands you run and what each failure means.
 - API command: `npm run test:api --prefix octofit-tracker/backend`
 - Frontend command: `npm test --prefix octofit-tracker/frontend`
 - Backend build command: `npm run build --prefix octofit-tracker/backend`
-- Frontend build command: `npm run build --prefix octofit-tracker/frontend`
+- Frontend build command: `npm run build --prefix octofit-tracker/frontend` 
